@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" font-family="sans-serif" font-size="13">
+<rect width="560" height="340" fill="white"/>
+<text x="60" y="26" font-size="15" font-weight="bold">Total time for N requests in a row</text>
+<line x1="60" y1="290" x2="536" y2="290" stroke="#999"/>
+<line x1="60" y1="44" x2="60" y2="290" stroke="#999"/>
+<text x="52" y="48" text-anchor="end">3356</text>
+<text x="52" y="290" text-anchor="end">0</text>
+<text x="298" y="330" text-anchor="middle">requests sent</text>
+<text x="16" y="167" transform="rotate(-90 16 167)" text-anchor="middle">milliseconds, added up</text>
+<text x="60" y="308" text-anchor="middle">1</text>
+<text x="112.88888888888889" y="308" text-anchor="middle">2</text>
+<text x="165.77777777777777" y="308" text-anchor="middle">3</text>
+<text x="218.66666666666666" y="308" text-anchor="middle">4</text>
+<text x="271.55555555555554" y="308" text-anchor="middle">5</text>
+<text x="324.44444444444446" y="308" text-anchor="middle">6</text>
+<text x="377.3333333333333" y="308" text-anchor="middle">7</text>
+<text x="430.22222222222223" y="308" text-anchor="middle">8</text>
+<text x="483.1111111111111" y="308" text-anchor="middle">9</text>
+<text x="536" y="308" text-anchor="middle">10</text>
+<path d="M60.0,254.8 L112.9,249.3 L165.8,214.7 L218.7,208.7 L271.6,183.0 L324.4,152.2 L377.3,126.8 L430.2,102.3 L483.1,73.2 L536.0,44.0" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<text x="532" y="36" text-anchor="end" fill="#dc2626">new</text>
+<path d="M60.0,283.6 L112.9,281.6 L165.8,279.7 L218.7,277.8 L271.6,275.9 L324.4,273.9 L377.3,272.1 L430.2,270.2 L483.1,268.3 L536.0,266.4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="532" y="258.43831542516824" text-anchor="end" fill="#2563eb">reused</text>
+</svg>

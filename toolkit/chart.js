@@ -28,3 +28,33 @@ ${lines.join("\n")}
 </svg>
 `;
 }
+
+// Grouped bars: one group per label, one bar per series in each group.
+// groups: [{ label: "TCP", tls13: 41, tls12: 40 }, ...]; series: [{ key: "tls13", color: "#2563eb" }]
+export function barChart({ title, yLabel, groups, series }) {
+  const W = 560, H = 340, L = 60, R = 24, B = 50;
+  const T = 56 + 16 * series.length; // room for the title and the legend
+  const yMax = Math.max(...groups.flatMap((g) => series.map((s) => g[s.key])));
+  const Y = (y) => H - B - (y / (yMax || 1)) * (H - T - B);
+  const slot = (W - L - R) / groups.length;
+  const barW = (slot * 0.7) / series.length;
+  const bars = groups.flatMap((g, i) => series.map((s, j) => {
+    const x = L + i * slot + slot * 0.15 + j * barW;
+    const v = g[s.key];
+    return `<rect x="${x.toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(barW - 2).toFixed(1)}" height="${(H - B - Y(v)).toFixed(1)}" fill="${s.color}"/>\n` +
+      `<text x="${(x + barW / 2).toFixed(1)}" y="${(Y(v) - 5).toFixed(1)}" text-anchor="middle" font-size="11">${Math.round(v)}</text>`;
+  }));
+  const labels = groups.map((g, i) => `<text x="${(L + (i + 0.5) * slot).toFixed(1)}" y="${H - B + 18}" text-anchor="middle">${g.label}</text>`);
+  const legend = series.map((s, j) => `<rect x="${L}" y="${38 + j * 16}" width="10" height="10" fill="${s.color}"/>` +
+    `<text x="${L + 15}" y="${47 + j * 16}" font-size="12">${s.name ?? s.key}</text>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="sans-serif" font-size="13">
+<rect width="${W}" height="${H}" fill="white"/>
+<text x="${L}" y="26" font-size="15" font-weight="bold">${title}</text>
+<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#999"/>
+<text x="16" y="${(T + H - B) / 2}" transform="rotate(-90 16 ${(T + H - B) / 2})" text-anchor="middle">${yLabel}</text>
+${legend.join("\n")}
+${bars.join("\n")}
+${labels.join("\n")}
+</svg>
+`;
+}
