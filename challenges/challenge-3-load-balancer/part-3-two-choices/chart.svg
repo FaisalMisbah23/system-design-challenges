@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" font-family="sans-serif" font-size="13">
+<rect width="560" height="340" fill="white"/>
+<text x="60" y="26" font-size="15" font-weight="bold">p99 with one slow backend, by picker</text>
+<line x1="60" y1="290" x2="536" y2="290" stroke="#999"/>
+<line x1="60" y1="44" x2="60" y2="290" stroke="#999"/>
+<text x="52" y="48" text-anchor="end">3297</text>
+<text x="52" y="290" text-anchor="end">0</text>
+<text x="298" y="330" text-anchor="middle">requests per second</text>
+<text x="16" y="167" transform="rotate(-90 16 167)" text-anchor="middle">p99 in milliseconds</text>
+<text x="60" y="308" text-anchor="middle">60</text>
+<text x="218.66666666666666" y="308" text-anchor="middle">90</text>
+<text x="377.3333333333333" y="308" text-anchor="middle">120</text>
+<text x="536" y="308" text-anchor="middle">150</text>
+<path d="M60.0,266.3 L218.7,255.7 L377.3,49.6 L536.0,44.0" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<text x="532" y="36" text-anchor="end" fill="#dc2626">round robin</text>
+<path d="M60.0,281.3 L218.7,278.9 L377.3,266.8 L536.0,263.4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="532" y="255.39014643930307" text-anchor="end" fill="#2563eb">least connections</text>
+<path d="M60.0,281.0 L218.7,276.1 L377.3,277.9 L536.0,220.7" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<text x="532" y="212.7042818921022" text-anchor="end" fill="#16a34a">two choices</text>
+</svg>

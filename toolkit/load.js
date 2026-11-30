@@ -24,7 +24,7 @@ function get(url) {
   return new Promise((resolve, reject) => {
     http.get(url, { agent }, (res) => {
       res.resume();
-      res.on("end", resolve);
+      res.on("end", () => resolve(res.statusCode));
     }).on("error", reject);
   });
 }
@@ -41,6 +41,7 @@ async function waitUntil(t) {
 export async function runLoad({ url, rate, seconds, fanout = 1, seed = 7 }) {
   const random = seededRandom(seed);
   const latencies = [];
+  const results = []; // one { at, ms, ok } per request, for charts over time
   const pending = [];
   // For Little's law: add up "requests in flight x time" as time passes.
   let inFlight = 0;
@@ -63,9 +64,11 @@ export async function runLoad({ url, rate, seconds, fanout = 1, seed = 7 }) {
     const sentAt = performance.now(); // within a fraction of a ms of `planned`
     change(+1);
     const calls = Array.from({ length: fanout }, () => get(url));
-    pending.push(Promise.all(calls).then(() => {
+    pending.push(Promise.all(calls).then((codes) => {
       change(-1);
-      latencies.push(performance.now() - sentAt);
+      const ms = performance.now() - sentAt;
+      latencies.push(ms);
+      results.push({ at: (sentAt - start) / 1000, ms, ok: codes.every((code) => code === 200) });
     }));
   }
   await Promise.all(pending);
@@ -73,6 +76,7 @@ export async function runLoad({ url, rate, seconds, fanout = 1, seed = 7 }) {
   const elapsed = performance.now() - start;
   return {
     latencies,
+    results,
     throughput: latencies.length / (elapsed / 1000), // lambda: finished per second
     inFlightAvg: area / elapsed, // L: average requests in flight
   };
